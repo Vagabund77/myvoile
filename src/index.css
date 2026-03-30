@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Inter:wght@100;200;300;400;500;600;700&family=JetBrains+Mono:wght@100;200;300;400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-paper: #FDFCFB;
+  --color-ink: #121212;
+  --color-olive: #4A4A38;
+  --color-clay: #E2DED0;
+  --color-sand: #F5F2ED;
+  --color-accent: #D4AF37; /* Gold/Brass accent */
+  
+  --radius-4xl: 2rem;
+  --radius-5xl: 3.5rem;
+  --radius-6xl: 5rem;
+}
+
+@layer base {
+  body {
+    @apply bg-paper text-ink antialiased selection:bg-olive/10;
+    background-image: 
+      radial-gradient(circle at 50% 0%, rgba(74, 74, 56, 0.02) 0%, transparent 70%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    background-blend-mode: overlay;
+  }
+}
+
+.card-organic {
+  @apply bg-white/80 backdrop-blur-sm rounded-4xl border border-clay/40 shadow-[0_8px_32px_rgba(0,0,0,0.02)];
+}
+
+.btn-pill {
+  @apply px-12 py-6 rounded-full font-sans font-medium text-sm uppercase tracking-[0.2em] transition-all duration-500 relative overflow-hidden active:scale-95;
+}
+
+.btn-primary {
+  @apply bg-ink text-paper hover:bg-olive hover:shadow-[0_20px_40px_rgba(74,74,56,0.2)] hover:-translate-y-1 active:translate-y-0;
+}
+
+.btn-secondary {
+  @apply bg-white text-ink border border-clay/40 hover:border-olive/40 hover:bg-sand/50 shadow-sm;
+}
+
+.markdown-body h1 {
+  @apply text-5xl md:text-7xl font-serif font-light mt-16 mb-10 text-ink leading-tight;
+}
+
+.markdown-body h2 {
+  @apply text-3xl md:text-5xl font-serif font-light mt-12 mb-8 border-b border-clay/30 pb-4 text-ink;
+}
+
+.markdown-body p {
+  @apply mb-8 leading-relaxed text-ink/90 font-light text-xl md:text-2xl;
+}
+
+.markdown-body ul {
+  @apply list-none pl-0 mb-8 space-y-4 text-ink/80;
+}
+
+.markdown-body li {
+  @apply relative pl-8 before:content-['—'] before:absolute before:left-0 before:text-olive/40;
+}
+
+.markdown-body blockquote {
+  @apply border-l-4 border-olive/30 pl-10 italic my-12 text-ink/60 py-8 bg-sand/40 rounded-r-3xl;
+}
+
+.pinterest-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.pin-card {
+  @apply rounded-[2.5rem] overflow-hidden bg-white border border-clay/20 shadow-sm hover:shadow-xl transition-all duration-700 hover:-translate-y-2;
+}
+
+.glass-light {
+  @apply bg-white/40 backdrop-blur-2xl border border-white/40;
+}
+
+.glass-dark {
+  @apply bg-ink/90 backdrop-blur-2xl border border-white/5;
+}
+
+.text-display {
+  @apply font-serif font-light tracking-tight leading-[0.9] text-ink;
+}
+
+.text-micro {
+  @apply font-sans text-[12px] uppercase tracking-[0.3em] font-bold text-olive/60;
+}
+
+.stagger-1 { grid-row: span 2; }
+.stagger-2 { grid-row: span 3; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
